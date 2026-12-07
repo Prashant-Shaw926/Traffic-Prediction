@@ -97,3 +97,11 @@ Proposed only, not implemented:
 - Add weather or events only from a real source.
 - Place junctions on a surveyed map only if coordinates exist.
 - Train the ARIMA baseline that `ml/README.md` still lists as not trained.
+
+## 19. What do the batch MAE and RMSE mean?
+
+`results/simulation_experiments/batch_20261207_211941/experiment_statistics.json` summarizes 12 junction-hours: 15, 20, and 25 June 2017 at 10:00. Overall MAE is 1.916189591 and overall RMSE is 2.55694684. The formulas match `ml/evaluation/metrics.py`, but the rows are only those exported hours. They are not the held-out LSTM, GRU, CNN-LSTM, or Spatial GRU test metrics. Three timestamps do not show that the model generalizes or that the selected lags stay fixed.
+
+## 20. What does a lag change mean?
+
+In that same batch, four directed pairs changed selected lag: 1 → 3, 1 → 4, 2 → 4, and 3 → 4. Eight pairs kept the same observed lag. The label compares the lags that were actually selected. A missing pair is not a correlation of zero and is not, by itself, a lag change. The change is a difference in the lagged Pearson selection for those windows. It is not a measured route.

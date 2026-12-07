@@ -1,0 +1,4 @@
+requested_datetime,status,message,run_directory
+2017-06-15T10:00,success,,runs/2017-06-15_10-00
+2017-06-20T10:00,success,,runs/2017-06-20_10-00
+2017-06-25T10:00,success,,runs/2017-06-25_10-00

@@ -1,0 +1,336 @@
+{
+  "timestamp": "2017-06-15T10:00:00",
+  "junctions": [
+    {
+      "junction_id": 1,
+      "predicted_traffic": 90.84986114501953,
+      "historical_traffic": 90.0,
+      "prediction_error": 0.8498611450195312,
+      "incoming_influence": 38.810152296326045,
+      "valid_source_count": 3
+    },
+    {
+      "junction_id": 2,
+      "predicted_traffic": 28.73711585998535,
+      "historical_traffic": 29.0,
+      "prediction_error": -0.26288414001464844,
+      "incoming_influence": 84.69896807605177,
+      "valid_source_count": 3
+    },
+    {
+      "junction_id": 3,
+      "predicted_traffic": 20.783504486083984,
+      "historical_traffic": 23.0,
+      "prediction_error": -2.2164955139160156,
+      "incoming_influence": 78.88872213236871,
+      "valid_source_count": 3
+    },
+    {
+      "junction_id": 4,
+      "predicted_traffic": 10.237035751342773,
+      "historical_traffic": 11.0,
+      "prediction_error": -0.7629642486572266,
+      "incoming_influence": 85.67653765787757,
+      "valid_source_count": 3
+    }
+  ],
+  "relationships": [
+    {
+      "source_junction": 1,
+      "target_junction": 2,
+      "lag_hours": 1,
+      "correlation": 0.9307755475853956,
+      "absolute_correlation": 0.9307755475853956,
+      "paired_observations": 167,
+      "window_start": "2017-06-08T11:00:00",
+      "window_end": "2017-06-15T10:00:00"
+    },
+    {
+      "source_junction": 1,
+      "target_junction": 3,
+      "lag_hours": 24,
+      "correlation": 0.634534515928236,
+      "absolute_correlation": 0.634534515928236,
+      "paired_observations": 144,
+      "window_start": "2017-06-08T11:00:00",
+      "window_end": "2017-06-15T10:00:00"
+    },
+    {
+      "source_junction": 1,
+      "target_junction": 4,
+      "lag_hours": 24,
+      "correlation": 0.6494973578482196,
+      "absolute_correlation": 0.6494973578482196,
+      "paired_observations": 144,
+      "window_start": "2017-06-08T11:00:00",
+      "window_end": "2017-06-15T10:00:00"
+    },
+    {
+      "source_junction": 2,
+      "target_junction": 1,
+      "lag_hours": 1,
+      "correlation": 0.8546041069969392,
+      "absolute_correlation": 0.8546041069969392,
+      "paired_observations": 167,
+      "window_start": "2017-06-08T11:00:00",
+      "window_end": "2017-06-15T10:00:00"
+    },
+    {
+      "source_junction": 2,
+      "target_junction": 3,
+      "lag_hours": 1,
+      "correlation": 0.5848774322615863,
+      "absolute_correlation": 0.5848774322615863,
+      "paired_observations": 167,
+      "window_start": "2017-06-08T11:00:00",
+      "window_end": "2017-06-15T10:00:00"
+    },
+    {
+      "source_junction": 2,
+      "target_junction": 4,
+      "lag_hours": 1,
+      "correlation": 0.5736623177264207,
+      "absolute_correlation": 0.5736623177264207,
+      "paired_observations": 167,
+      "window_start": "2017-06-08T11:00:00",
+      "window_end": "2017-06-15T10:00:00"
+    },
+    {
+      "source_junction": 3,
+      "target_junction": 1,
+      "lag_hours": 1,
+      "correlation": 0.6156764658639843,
+      "absolute_correlation": 0.6156764658639843,
+      "paired_observations": 167,
+      "window_start": "2017-06-08T11:00:00",
+      "window_end": "2017-06-15T10:00:00"
+    },
+    {
+      "source_junction": 3,
+      "target_junction": 2,
+      "lag_hours": 1,
+      "correlation": 0.6553568280446277,
+      "absolute_correlation": 0.6553568280446277,
+      "paired_observations": 167,
+      "window_start": "2017-06-08T11:00:00",
+      "window_end": "2017-06-15T10:00:00"
+    },
+    {
+      "source_junction": 3,
+      "target_junction": 4,
+      "lag_hours": 24,
+      "correlation": 0.4529896352047803,
+      "absolute_correlation": 0.4529896352047803,
+      "paired_observations": 144,
+      "window_start": "2017-06-08T11:00:00",
+      "window_end": "2017-06-15T10:00:00"
+    },
+    {
+      "source_junction": 4,
+      "target_junction": 1,
+      "lag_hours": 1,
+      "correlation": 0.6328521806315679,
+      "absolute_correlation": 0.6328521806315679,
+      "paired_observations": 167,
+      "window_start": "2017-06-08T11:00:00",
+      "window_end": "2017-06-15T10:00:00"
+    },
+    {
+      "source_junction": 4,
+      "target_junction": 2,
+      "lag_hours": 1,
+      "correlation": 0.5997849500991033,
+      "absolute_correlation": 0.5997849500991033,
+      "paired_observations": 167,
+      "window_start": "2017-06-08T11:00:00",
+      "window_end": "2017-06-15T10:00:00"
+    },
+    {
+      "source_junction": 4,
+      "target_junction": 3,
+      "lag_hours": 1,
+      "correlation": 0.5436787813632978,
+      "absolute_correlation": 0.5436787813632978,
+      "paired_observations": 167,
+      "window_start": "2017-06-08T11:00:00",
+      "window_end": "2017-06-15T10:00:00"
+    }
+  ],
+  "influence_result": {
+    "simulation_timestamp": "2017-06-15T10:00:00",
+    "metadata": {
+      "score_kind": "influence_index",
+      "formula": "I_j(T) = sum(absolute_correlation * V_source(T - lag_hours))",
+      "description": "Mathematical influence index from lagged statistical associations. Not a vehicle count and not a causal effect."
+    },
+    "junction_influences": [
+      {
+        "junction_id": 1,
+        "incoming_influence": 38.810152296326045,
+        "valid_source_count": 3,
+        "contributions": [
+          {
+            "source_junction": 2,
+            "target_junction": 1,
+            "lag_hours": 1,
+            "signed_correlation": 0.8546041069969392,
+            "relationship_weight": 0.8546041069969392,
+            "source_timestamp": "2017-06-15T09:00:00",
+            "source_traffic": 25.0,
+            "contribution": 21.36510267492348
+          },
+          {
+            "source_junction": 3,
+            "target_junction": 1,
+            "lag_hours": 1,
+            "signed_correlation": 0.6156764658639843,
+            "relationship_weight": 0.6156764658639843,
+            "source_timestamp": "2017-06-15T09:00:00",
+            "source_traffic": 16.0,
+            "contribution": 9.850823453823748
+          },
+          {
+            "source_junction": 4,
+            "target_junction": 1,
+            "lag_hours": 1,
+            "signed_correlation": 0.6328521806315679,
+            "relationship_weight": 0.6328521806315679,
+            "source_timestamp": "2017-06-15T09:00:00",
+            "source_traffic": 12.0,
+            "contribution": 7.594226167578815
+          }
+        ]
+      },
+      {
+        "junction_id": 2,
+        "incoming_influence": 84.69896807605177,
+        "valid_source_count": 3,
+        "contributions": [
+          {
+            "source_junction": 1,
+            "target_junction": 2,
+            "lag_hours": 1,
+            "signed_correlation": 0.9307755475853956,
+            "relationship_weight": 0.9307755475853956,
+            "source_timestamp": "2017-06-15T09:00:00",
+            "source_traffic": 72.0,
+            "contribution": 67.01583942614849
+          },
+          {
+            "source_junction": 3,
+            "target_junction": 2,
+            "lag_hours": 1,
+            "signed_correlation": 0.6553568280446277,
+            "relationship_weight": 0.6553568280446277,
+            "source_timestamp": "2017-06-15T09:00:00",
+            "source_traffic": 16.0,
+            "contribution": 10.485709248714043
+          },
+          {
+            "source_junction": 4,
+            "target_junction": 2,
+            "lag_hours": 1,
+            "signed_correlation": 0.5997849500991033,
+            "relationship_weight": 0.5997849500991033,
+            "source_timestamp": "2017-06-15T09:00:00",
+            "source_traffic": 12.0,
+            "contribution": 7.197419401189239
+          }
+        ]
+      },
+      {
+        "junction_id": 3,
+        "incoming_influence": 78.88872213236871,
+        "valid_source_count": 3,
+        "contributions": [
+          {
+            "source_junction": 1,
+            "target_junction": 3,
+            "lag_hours": 24,
+            "signed_correlation": 0.634534515928236,
+            "relationship_weight": 0.634534515928236,
+            "source_timestamp": "2017-06-14T10:00:00",
+            "source_traffic": 91.0,
+            "contribution": 57.742640949469475
+          },
+          {
+            "source_junction": 2,
+            "target_junction": 3,
+            "lag_hours": 1,
+            "signed_correlation": 0.5848774322615863,
+            "relationship_weight": 0.5848774322615863,
+            "source_timestamp": "2017-06-15T09:00:00",
+            "source_traffic": 25.0,
+            "contribution": 14.621935806539657
+          },
+          {
+            "source_junction": 4,
+            "target_junction": 3,
+            "lag_hours": 1,
+            "signed_correlation": 0.5436787813632978,
+            "relationship_weight": 0.5436787813632978,
+            "source_timestamp": "2017-06-15T09:00:00",
+            "source_traffic": 12.0,
+            "contribution": 6.524145376359574
+          }
+        ]
+      },
+      {
+        "junction_id": 4,
+        "incoming_influence": 85.67653765787757,
+        "valid_source_count": 3,
+        "contributions": [
+          {
+            "source_junction": 1,
+            "target_junction": 4,
+            "lag_hours": 24,
+            "signed_correlation": 0.6494973578482196,
+            "relationship_weight": 0.6494973578482196,
+            "source_timestamp": "2017-06-14T10:00:00",
+            "source_traffic": 91.0,
+            "contribution": 59.104259564187984
+          },
+          {
+            "source_junction": 2,
+            "target_junction": 4,
+            "lag_hours": 1,
+            "signed_correlation": 0.5736623177264207,
+            "relationship_weight": 0.5736623177264207,
+            "source_timestamp": "2017-06-15T09:00:00",
+            "source_traffic": 25.0,
+            "contribution": 14.341557943160518
+          },
+          {
+            "source_junction": 3,
+            "target_junction": 4,
+            "lag_hours": 24,
+            "signed_correlation": 0.4529896352047803,
+            "relationship_weight": 0.4529896352047803,
+            "source_timestamp": "2017-06-14T10:00:00",
+            "source_traffic": 27.0,
+            "contribution": 12.230720150529068
+          }
+        ]
+      }
+    ],
+    "excluded_contributions": []
+  },
+  "metadata": {
+    "historical_simulation": true,
+    "model": "Spatial_GRU",
+    "features": 53,
+    "lookback": 168,
+    "relationship_method": "lagged_pearson",
+    "supported_lags": [
+      1,
+      2,
+      3,
+      24,
+      168
+    ],
+    "window_start": "2017-06-08T11:00:00",
+    "window_end": "2017-06-15T10:00:00",
+    "influence_score_kind": "influence_index",
+    "dataset_end": "2017-06-30 23:00:00"
+  }
+}

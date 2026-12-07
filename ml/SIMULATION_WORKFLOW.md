@@ -24,8 +24,12 @@ ml/simulation/
 ├── simulation_engine.py       run_simulation()
 ├── models.py                  result dataclasses
 ├── cli.py                     terminal entry
-├── export.py                  JSON and CSV
-├── visualization.py           PNG figures
+├── export.py                  JSON and CSV for one timestamp
+├── visualization.py           PNG figures for one timestamp
+├── batch.py                   several timestamps, one run_simulation call each
+├── experiment_export.py       consolidated tables and report.md
+├── experiment_statistics.py   descriptive MAE, RMSE, and relationship summaries
+├── experiment_plots.py        figures across timestamps
 └── tests/
 ```
 
@@ -65,7 +69,7 @@ $env:KERAS_BACKEND="torch"
 
 That command prints the simulation and does not write files.
 
-Write JSON, both CSV files, and the figures into one run folder:
+Write JSON, both CSV files, and the figures into a new run folder. The example path below is the folder already stored for 15 June 2017. Running the command again replaces the files in that folder. For a new export, choose a directory that does not exist yet.
 
 ```powershell
 $env:KERAS_BACKEND="torch"
@@ -175,10 +179,48 @@ From the repository root, the simulation regression is:
 
 ```powershell
 $env:KERAS_BACKEND="torch"
-.\.venv\Scripts\python.exe -m unittest ml.simulation.tests.test_stage1 ml.simulation.tests.test_stage2 ml.simulation.tests.test_stage3 ml.simulation.tests.test_stage4 ml.simulation.tests.test_stage7 ml.simulation.tests.test_stage8 ml.simulation.tests.test_cli_export
+.\.venv\Scripts\python.exe -m unittest ml.simulation.tests.test_stage1 ml.simulation.tests.test_stage2 ml.simulation.tests.test_stage3 ml.simulation.tests.test_stage4 ml.simulation.tests.test_stage7 ml.simulation.tests.test_stage8 ml.simulation.tests.test_cli_export ml.simulation.tests.test_batch ml.simulation.tests.test_experiment_statistics
 ```
 
 Stage 4 and stage 7 call the saved Spatial GRU. The other modules do not. Do not delete or edit the stage 1–8 tests to make this command pass.
+
+Batch behavior is covered by `ml/simulation/tests/test_batch.py`. Descriptive MAE, RMSE, lag frequency, and lag-change calculations are covered by `ml/simulation/tests/test_experiment_statistics.py`. Those tests patch `run_simulation` except for invalid and post-dataset timestamps, which fail in the existing input checks. Add those modules to the command above when checking the batch runner.
+
+## 11a. Regression metrics
+
+Held-out model comparison uses `ml/evaluation/metrics.py`. For predictions `y_pred` and observations `y_true`:
+
+- RMSE is the square root of the mean of `(y_pred - y_true)^2`.
+- MAE is the mean of `|y_pred - y_true|`.
+- MAPE, in percent, is the mean of `|y_pred - y_true| / max(|y_true|, 1e-6)`, multiplied by 100.
+- R² is `1 - SS_res / SS_tot`. It is not finite when `SS_tot` is 0.
+
+The simulation export's `prediction_error` is the single-hour difference `predicted_traffic - historical_traffic`. It is not RMSE, MAE, MAPE, or R². Those remain in the existing comparison, ablation, and metrics files.
+
+## 11b. Multi-timestamp batch
+
+```powershell
+$env:KERAS_BACKEND="torch"
+.\.venv\Scripts\python.exe -m ml.simulation.cli batch --datetimes "2017-06-15T10:00" "2017-06-20T10:00" "2017-06-25T10:00"
+```
+
+Each timestamp calls `run_simulation()` once. A failure is recorded and does not delete earlier successes. The default folder is `results/simulation_experiments/batch_YYYYMMDD_HHMMSS/`. If that folder, or `--output-dir`, already exists, the command exits without writing.
+
+Inside a new batch folder:
+
+- `runs/<YYYY-MM-DD_HH-MM>/` — the same single-timestamp JSON, CSV, and plots.
+- `experiment_summary.json` — requested timestamps, success and failure counts, model, features, lookback, supported lags, observed dataset range, relationship method, and status `completed`, `partial`, or `failed`. Model fields are null when every timestamp fails.
+- `junction_results.csv` — timestamp, junction, predicted traffic, historical traffic, prediction error, absolute prediction error, influence index, valid source count.
+- `relationship_results.csv` — timestamp, source, target, signed correlation, absolute correlation, selected lag, and relationship strength. Relationship strength is `absolute_correlation`.
+- `influence_results.csv` — timestamp, junction, influence index, valid source count.
+- `run_status.csv` — one row per requested timestamp.
+- `experiment_statistics.json` — descriptive overall MAE and RMSE, per-junction MAE, RMSE, and mean signed error, the maximum absolute error, relationship counts, mean and population standard deviation of relationship strength, selected-lag frequency, and the lag-change count. These numbers summarize the exported rows. They are not the held-out test-set metrics.
+- `plots/` — historical versus predicted over time, prediction-error trend, influence over time, outgoing relationship strength in one panel per source junction with the y-axis fixed at 0 to 1, a relationship-strength heatmap, selected-lag counts, a stability grid, and one network figure per successful timestamp. A gray cell means the pair was absent. It is not a correlation of zero. Lines are not interpolated across a missing hour. Stability row labels say `Lag unchanged` or `Lag changed` from the observed selected lags.
+- `report.md` — configuration, run status, the descriptive summaries above, per-junction rows, relationship and influence findings, and limitations. It quotes the tables in that folder.
+
+The batch command exits 0 only when every timestamp succeeds.
+
+Earlier folders, including `results/simulation_experiments/batch_20261207_114103/` and `results/simulation_experiments/batch_20261207_115552/`, are left unchanged. `results/simulation_experiments/batch_20261207_211941/` is a later run whose `report.md` includes the descriptive summaries. Running the command again creates another folder and does not replace any of these.
 
 ## 12. Limitations and assumptions
 
@@ -189,14 +231,15 @@ Stage 4 and stage 7 call the saved Spatial GRU. The other modules do not. Do not
 - A missing source hour removes that term. It does not impute traffic.
 - Spatial GRU is an hourly vehicle-count model with a fixed 168-hour lookback and the saved 53-feature configuration. This workflow does not retrain it and does not change the comparison, ablation, or preprocessing results.
 - Per-hour `prediction_error` is not a test-set metric. Model comparison remains in the existing evaluation scripts.
+- Descriptive MAE and RMSE in a batch report summarize only that experiment's exported hours. They do not establish model generalization, and a few timestamps do not establish long-term relationship stability.
 - June demonstration hours are not proof of a negative correlation or of an excluded source. Those cases are covered by in-memory tests.
 
 ## 13. Reproducibility instructions
 
 1. Use the repository virtual environment `.venv` and Python from that environment.
 2. Set `$env:KERAS_BACKEND="torch"` before any command that loads Keras.
-3. Leave `models/trained/gru/spatial/`, `models/artifacts/spatial/`, and the existing `results/` reports in place. Point new output at a new folder under `results/simulation_runs/`.
-4. Run the print-only command, then the `--output-dir` command in section 3, for `2017-06-15T10:00`.
-5. Confirm the run folder contains `simulation.json`, `junction_summary.csv`, `relationships.csv`, and `plots/`.
+3. Leave `models/trained/gru/spatial/`, `models/artifacts/spatial/`, and the existing `results/` reports in place. A single timestamp can use a new folder under `results/simulation_runs/`. A batch uses a new folder under `results/simulation_experiments/`. Do not point either command at an existing folder.
+4. Run the print-only command in section 3 for `2017-06-15T10:00`. Do not pass `--output-dir results/simulation_runs/2017-06-15_10-00` again. That folder is already stored, and the single-run writer replaces files inside an existing directory.
+5. Confirm that stored run folder contains `simulation.json`, `junction_summary.csv`, `relationships.csv`, and `plots/`.
 6. Run the unittest command in section 11.
 7. Confirm the four spatial artifact files have the same bytes after the run as before it. A simulation reads them. It does not rewrite them.

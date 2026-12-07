@@ -244,6 +244,15 @@ The Stage 8 regression, recorded in `results/dynamic_simulation_stage8_report.tx
 
 That is 48 tests in one regression pass. Earlier stage reports describe the same modules when they were first added. Those counts are not added again on top of 48.
 
+The submission check run on 7 December 2026 used the current modules, including CLI, batch, experiment statistics, and the Flask simulation tests:
+
+```powershell
+$env:KERAS_BACKEND="torch"
+.\.venv\Scripts\python.exe -m unittest ml.simulation.tests.test_stage1 ml.simulation.tests.test_stage2 ml.simulation.tests.test_stage3 ml.simulation.tests.test_stage4 ml.simulation.tests.test_stage7 ml.simulation.tests.test_stage8 ml.simulation.tests.test_cli_export ml.simulation.tests.test_batch ml.simulation.tests.test_experiment_statistics backend.test_simulation_api backend.test_simulation_stage7
+```
+
+That run reported `Ran 86 tests` and `OK`. It does not retrain a model. A print-only simulation for `2017-06-15T10:00` and `python -m backend.verify_spatial_inference` were also run. The verifier uses Flask's test client. It does not start a public server and it does not rewrite model files.
+
 `npm run lint` and `npm run build` passed in Stage 8. `package.json` has no `npm test` script. Browser checks covered both June simulation hours, invalid timestamps, prediction `POST /api/predict`, and duplicate-submit protection. A same-turn double `click()` is blocked by an in-flight ref in `SimulationPanel.tsx`.
 
 Spatial `feature_config.json` lists 53 features, lookback 168, and does not list `Vehicles` as an input. The spatial prediction service raises if `Vehicles(T)` is placed in the tensor. Stage 8 SHA-256 hashes of the spatial and baseline models and scalers matched before and after the suite. See that report for the digest strings.
@@ -258,6 +267,8 @@ Spatial `feature_config.json` lists 53 features, lookback 168, and does not list
 - MAPE is unstable when the actual count is small. Junction 4 MAPE is much higher than junction 1 MAPE in the same-period report.
 - Negative selected correlations and excluded source hours were tested with synthetic series, not with the two demonstration timestamps.
 - There is no browser unit-test script in `package.json`.
+- Descriptive MAE and RMSE in a batch folder summarize only the exported junction-hours in that folder. They are not the held-out test-set metrics in section 5, and they do not establish model generalization.
+- Three timestamps do not establish long-term relationship stability. A lag change shows that the selected lag differed inside those windows. It does not prove a road or a lasting regime.
 
 ## 11. Future work
 
@@ -268,3 +279,89 @@ None of the following is implemented:
 - A map that uses surveyed coordinates, only if those coordinates exist.
 - A scheduled refresh. The current design is a historical replay, not a live feed.
 - ARIMA, which is listed as not trained in `ml/README.md`.
+- A longer batch than the three June hours already exported. The batch runner can accept more timestamps, but no such experiment is the submitted evidence of stability.
+
+## 12. What each number means
+
+These quantities stay separate in the API, the CLI, and the batch tables.
+
+| Quantity | What it is | What it is not |
+| --- | --- | --- |
+| Predicted traffic | Spatial GRU vehicle-count estimate at hour T, after the target scaler is inverted | A correlation, an influence index, or a test-set RMSE |
+| Historical traffic | Recorded `Vehicles` at hour T, or null when that hour is missing | A model input. `Vehicles(T)` is not placed in the feature tensor |
+| Prediction error | Predicted traffic minus historical traffic for that one hour | RMSE, MAE, MAPE, or R² |
+| Signed correlation | Pearson correlation for the selected lag, from −1 to 1 | Causation, or proof of a road |
+| Relationship strength | Absolute value of that correlation, from 0 to 1 | A vehicle count |
+| Selected lag | The candidate lag, in hours, with the largest absolute correlation. Ties keep the earlier lag in `(1, 2, 3, 24, 168)` | A measured travel time or a physical route |
+| Influence index | Sum of `absolute_correlation × source count at T − lag` for included sources | A vehicle count and not the forecast. A missing source hour is dropped, not filled with zero |
+
+A missing directed pair is omitted. It is not stored or plotted as correlation zero.
+
+## 13. Batch experiments
+
+`python -m ml.simulation.cli batch` calls `run_simulation()` once per timestamp. It does not fit a second model. Each success is exported with the existing single-run writer under `runs/<YYYY-MM-DD_HH-MM>/`. Consolidated tables, `experiment_statistics.json`, figures, and `report.md` are written in a new `results/simulation_experiments/batch_YYYYMMDD_HHMMSS/` directory. If that directory already exists, the command exits without writing.
+
+The statistics reuse `regression_metrics` on the finite predicted and historical values in the exported junction table. Relationship strength uses the exported absolute correlations. A pair with no row at a timestamp is absent. It is not a strength of zero and it is not, by itself, a lag change. Standard deviation is the population standard deviation (`ddof=0`) of the observed strengths. It is omitted when fewer than two strengths exist.
+
+Figures read those tables. Outgoing strength is one panel per source junction, with the vertical axis fixed at 0 to 1. A heatmap prints every exported strength. The stability grid labels each directed pair `Lag unchanged` or `Lag changed` from the selected lags that were actually observed. Gray means absent.
+
+```mermaid
+flowchart LR
+  cliBatch[cli_batch]
+  runSim[run_simulation]
+  perRun[runs_timestamp_folder]
+  tables[summary_and_csv]
+  figures[batch_plots]
+  report[report_md]
+  cliBatch --> runSim
+  runSim --> perRun
+  perRun --> tables
+  tables --> figures
+  tables --> report
+```
+
+## 14. Batch observations
+
+Source: `results/simulation_experiments/batch_20261207_211941/report.md` and `experiment_statistics.json`. The run requested `2017-06-15T10:00`, `2017-06-20T10:00`, and `2017-06-25T10:00`. Status is `completed`: 3 successes and 0 failures. Model `Spatial_GRU`, 53 features, lookback 168, method `lagged_pearson`.
+
+These numbers describe 12 junction-hours. They are not the test-set metrics in section 5.
+
+- Overall MAE: 1.916189591. Overall RMSE: 2.55694684.
+- Junction 1: MAE 2.063756307, RMSE 2.528986801, mean signed error 1.24934896.
+- Junction 2: MAE 1.24250094, RMSE 1.950789555, mean signed error -1.24250094.
+- Junction 3: MAE 3.458193143, RMSE 3.887370721, mean signed error -3.458193143.
+- Junction 4: MAE 0.9003079737, RMSE 0.9159166588, mean signed error -0.1420205437.
+- Largest absolute error: junction 3 at 2017-06-20 10:00, prediction error -5.969139099.
+- Each timestamp exported 12 directed relationships. Mean strength 0.6371257234. Population standard deviation 0.1307867015.
+- Selected lag 1 hour: 29 of 36 selections (80.55555556%). Selected lag 24 hours: 7 (19.44444444%). Lags 2, 3, and 168 were not selected in this experiment.
+- Lag-change count: 4. The pairs are 1 → 3, 1 → 4, 2 → 4, and 3 → 4. Eight directed pairs kept the same observed lag. Earlier experiment folders were not rewritten to add these summaries.
+
+## 15. Setup and execution
+
+From the repository root in Windows PowerShell. Training scripts under `ml/training/` rewrite weights. Do not run them for submission or demonstration. Comparison scripts under `ml/evaluation/` rewrite files in `results/`. The completed comparison, same-period, and ablation reports are already there. Do not re-run those scripts unless a new comparison is intended.
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r ml/requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+npm install
+```
+
+Safe checks, which do not write a result folder:
+
+```powershell
+$env:KERAS_BACKEND="torch"
+.\.venv\Scripts\python.exe -m ml.simulation.cli simulate --datetime "2017-06-15T10:00"
+.\.venv\Scripts\python.exe -m backend.verify_spatial_inference
+```
+
+`simulate` without `--output-dir` only prints. Passing `--output-dir` to a folder that already exists replaces files inside it. `results/simulation_runs/2017-06-15_10-00/` is already stored. Use a new directory name if another single-run export is required. `batch` creates `results/simulation_experiments/batch_YYYYMMDD_HHMMSS/` and refuses an existing directory. The completed batch cited above does not need to be run again.
+
+Start the application only when demonstrating the UI:
+
+```powershell
+$env:KERAS_BACKEND="torch"
+.\.venv\Scripts\python.exe -m flask --app backend.app run --host 127.0.0.1 --port 5000
+```
+
+In a second terminal, `npm run dev`, then open `http://localhost:5173`. The demo order is in [DEMO_GUIDE.md](DEMO_GUIDE.md).

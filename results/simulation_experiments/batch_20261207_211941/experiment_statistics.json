@@ -1,0 +1,298 @@
+{
+  "scope": "Descriptive summary of the finite rows exported by this experiment. It is not a held-out test-set evaluation and it does not establish model generalization or long-term relationship stability.",
+  "prediction": {
+    "observation_count": 12,
+    "overall_mae": 1.9161895909166669,
+    "overall_rmse": 2.5569468402481936,
+    "per_junction": [
+      {
+        "junction_id": "1",
+        "observation_count": 3,
+        "mae": 2.0637563066666664,
+        "rmse": 2.52898680105791,
+        "mean_signed_error": 1.2493489600000014
+      },
+      {
+        "junction_id": "2",
+        "observation_count": 3,
+        "mae": 1.2425009400000004,
+        "rmse": 1.9507895549537273,
+        "mean_signed_error": -1.2425009400000004
+      },
+      {
+        "junction_id": "3",
+        "observation_count": 3,
+        "mae": 3.4581931433333337,
+        "rmse": 3.8873707209373882,
+        "mean_signed_error": -3.4581931433333337
+      },
+      {
+        "junction_id": "4",
+        "observation_count": 3,
+        "mae": 0.9003079736666665,
+        "rmse": 0.9159166587511852,
+        "mean_signed_error": -0.14202054366666653
+      }
+    ],
+    "maximum_absolute_error": {
+      "timestamp": "2017-06-20T10:00:00",
+      "junction_id": "3",
+      "prediction_error": -5.9691391,
+      "absolute_prediction_error": 5.9691391
+    }
+  },
+  "relationships": {
+    "relationship_count_per_timestamp": [
+      {
+        "timestamp": "2017-06-15T10:00:00",
+        "relationship_count": 12
+      },
+      {
+        "timestamp": "2017-06-20T10:00:00",
+        "relationship_count": 12
+      },
+      {
+        "timestamp": "2017-06-25T10:00:00",
+        "relationship_count": 12
+      }
+    ],
+    "strength_observation_count": 36,
+    "mean_relationship_strength": 0.6371257234055555,
+    "relationship_strength_standard_deviation": 0.13078670146695007,
+    "standard_deviation_definition": "population standard deviation (ddof=0) of observed relationship strengths; missing pairs are excluded and are not entered as zero",
+    "selected_lag_frequency": [
+      {
+        "selected_lag": 1,
+        "count": 29,
+        "percentage": 80.55555555555556
+      },
+      {
+        "selected_lag": 24,
+        "count": 7,
+        "percentage": 19.444444444444443
+      }
+    ],
+    "lag_change_count": 4,
+    "lag_unchanged_count": 8,
+    "lag_changes": [
+      {
+        "source_junction": "1",
+        "target_junction": "3",
+        "observations": [
+          {
+            "timestamp": "2017-06-15T10:00:00",
+            "selected_lag": 24
+          },
+          {
+            "timestamp": "2017-06-20T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-25T10:00:00",
+            "selected_lag": 1
+          }
+        ]
+      },
+      {
+        "source_junction": "1",
+        "target_junction": "4",
+        "observations": [
+          {
+            "timestamp": "2017-06-15T10:00:00",
+            "selected_lag": 24
+          },
+          {
+            "timestamp": "2017-06-20T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-25T10:00:00",
+            "selected_lag": 24
+          }
+        ]
+      },
+      {
+        "source_junction": "2",
+        "target_junction": "4",
+        "observations": [
+          {
+            "timestamp": "2017-06-15T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-20T10:00:00",
+            "selected_lag": 24
+          },
+          {
+            "timestamp": "2017-06-25T10:00:00",
+            "selected_lag": 24
+          }
+        ]
+      },
+      {
+        "source_junction": "3",
+        "target_junction": "4",
+        "observations": [
+          {
+            "timestamp": "2017-06-15T10:00:00",
+            "selected_lag": 24
+          },
+          {
+            "timestamp": "2017-06-20T10:00:00",
+            "selected_lag": 24
+          },
+          {
+            "timestamp": "2017-06-25T10:00:00",
+            "selected_lag": 1
+          }
+        ]
+      }
+    ],
+    "lag_unchanged": [
+      {
+        "source_junction": "1",
+        "target_junction": "2",
+        "observations": [
+          {
+            "timestamp": "2017-06-15T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-20T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-25T10:00:00",
+            "selected_lag": 1
+          }
+        ]
+      },
+      {
+        "source_junction": "2",
+        "target_junction": "1",
+        "observations": [
+          {
+            "timestamp": "2017-06-15T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-20T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-25T10:00:00",
+            "selected_lag": 1
+          }
+        ]
+      },
+      {
+        "source_junction": "2",
+        "target_junction": "3",
+        "observations": [
+          {
+            "timestamp": "2017-06-15T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-20T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-25T10:00:00",
+            "selected_lag": 1
+          }
+        ]
+      },
+      {
+        "source_junction": "3",
+        "target_junction": "1",
+        "observations": [
+          {
+            "timestamp": "2017-06-15T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-20T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-25T10:00:00",
+            "selected_lag": 1
+          }
+        ]
+      },
+      {
+        "source_junction": "3",
+        "target_junction": "2",
+        "observations": [
+          {
+            "timestamp": "2017-06-15T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-20T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-25T10:00:00",
+            "selected_lag": 1
+          }
+        ]
+      },
+      {
+        "source_junction": "4",
+        "target_junction": "1",
+        "observations": [
+          {
+            "timestamp": "2017-06-15T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-20T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-25T10:00:00",
+            "selected_lag": 1
+          }
+        ]
+      },
+      {
+        "source_junction": "4",
+        "target_junction": "2",
+        "observations": [
+          {
+            "timestamp": "2017-06-15T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-20T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-25T10:00:00",
+            "selected_lag": 1
+          }
+        ]
+      },
+      {
+        "source_junction": "4",
+        "target_junction": "3",
+        "observations": [
+          {
+            "timestamp": "2017-06-15T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-20T10:00:00",
+            "selected_lag": 1
+          },
+          {
+            "timestamp": "2017-06-25T10:00:00",
+            "selected_lag": 1
+          }
+        ]
+      }
+    ]
+  }
+}

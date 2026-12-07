@@ -77,7 +77,7 @@ Point at relationship **1 → 3**:
 - At 15 June 10:00 the selected lag is **24 hours** (signed correlation about 0.635).
 - At 25 June 10:00 the selected lag is **1 hour** (signed correlation about 0.592).
 
-That change comes from recomputing lagged Pearson correlation on each window. It is recorded in `results/dynamic_simulation_stage7_report.txt`. It is not a stored road list.
+That change comes from recomputing lagged Pearson correlation on each window. It is recorded in `results/dynamic_simulation_stage7_report.txt` and again in `results/simulation_experiments/batch_20261207_211941/`. That batch also includes 20 June 2017, 10:00. Its descriptive MAE and RMSE summarize those 12 junction-hours only. They are not the held-out test-set metrics, and three hours do not establish long-term stability. It is not a stored road list.
 
 Open a contribution line. It shows source traffic, the signed correlation, the lag, the absolute-correlation weight, and the contribution. The influence index is the sum of included contributions. It is not the predicted vehicle count.
 
@@ -98,6 +98,7 @@ Also say why a date in 2026 is rejected: the file has no hours after 2017-06-30 
 - Do not say a positive correlation means one junction causes the other.
 - Do not say Spatial GRU is better at every junction. On the June 2017 overlap test, junctions 3 and 4 have higher RMSE than the baseline GRU. See `docs/TECHNICAL_DOCUMENTATION.md`.
 - Do not present the June demo screens as proof of a negative correlation. Those two hours selected positive correlations. Negative sign and missing-source exclusion are covered by `ml/simulation/tests/test_stage8.py`.
+- Do not read the batch MAE or RMSE as the test-set score, and do not say three timestamps prove that the relationships stay fixed.
 
 ## If you need to capture screenshots yourself
 

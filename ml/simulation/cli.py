@@ -16,6 +16,7 @@ import pandas as pd
 from backend.utils.responses import ApiError
 from ml.simulation.config import default_config
 from ml.simulation.data_provider import SimulationInputError, load_historical_traffic
+from ml.simulation.batch import ExperimentDirectoryError, format_batch_summary, run_batch
 from ml.simulation.export import SimulationExport, default_run_directory, export_simulation
 from ml.simulation.models import TrafficNetworkSimulation
 from ml.simulation.simulation_engine import run_simulation
@@ -254,7 +255,7 @@ def run_simulate(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m ml.simulation.cli",
-        description="Run one historical traffic-network simulation.",
+        description="Run historical traffic-network simulations.",
     )
     commands = parser.add_subparsers(dest="command", required=True)
     simulate = commands.add_parser(
@@ -283,7 +284,35 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Skip figures when --output-dir is set without --export-json or --export-csv.",
     )
+    batch = commands.add_parser(
+        "batch",
+        help="Run the existing simulation engine for several timestamps.",
+    )
+    batch.add_argument(
+        "--datetimes",
+        nargs="+",
+        required=True,
+        help="Hour-aligned timestamps. Each one is simulated independently.",
+    )
+    batch.add_argument(
+        "--output-dir",
+        type=Path,
+        default=None,
+        help="New experiment folder. An existing directory is refused.",
+    )
     return parser
+
+
+def run_batch_command(args: argparse.Namespace) -> int:
+    try:
+        outcome = run_batch(list(args.datetimes), args.output_dir)
+    except ExperimentDirectoryError as exc:
+        print(str(exc), file=sys.stderr)
+        return EXIT_UNEXPECTED
+    print(format_batch_summary(outcome))
+    if not outcome.ok:
+        return EXIT_UNEXPECTED
+    return EXIT_OK
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -291,6 +320,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "simulate":
         return run_simulate(args)
+    if args.command == "batch":
+        return run_batch_command(args)
     print(f"Unknown command: {args.command}", file=sys.stderr)
     return EXIT_UNEXPECTED
 

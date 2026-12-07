@@ -1,0 +1,13 @@
+historical_vs_predicted.png	Junction 1	Vehicles	ylim=48.5,98.4
+prediction_error_trend.png	Prediction error over time	Predicted minus historical (vehicles)	ylim=-6.5,4.6
+influence_over_time.png	Incoming influence index over time	Influence index	ylim=17.2,89.7
+relationship_strength_over_time.png	Outgoing from junction 1	Absolute Pearson correlation	ylim=0.0,1.0
+relationship_strength_heatmap.png	Relationship strength
+Gray means absent, not zero correlation	Directed pair	strength_absent_is_not_zero ylim=11.5,-0.5
+selected_lag_distribution.png	Selected lag distribution	Selected relationships	ylim=0.0,30.4
+relationship_stability.png	Relationship stability across timestamps
+Lag unchanged and Lag changed use observed selected lags
+Gray means absent, not zero correlation	Directed pair	absent_is_not_zero 1 -> 2: Lag unchanged | 1 -> 3: Lag changed | 1 -> 4: Lag changed | 2 -> 1: Lag unchanged | 2 -> 3: Lag unchanged | 2 -> 4: Lag changed | 3 -> 1: Lag unchanged | 3 -> 2: Lag unchanged | 3 -> 4: Lag changed | 4 -> 1: Lag unchanged | 4 -> 2: Lag unchanged | 4 -> 3: Lag unchanged ylim=11.5,-0.5
+network_2017-06-15_10-00.png	Directed lagged Pearson relationships		
+network_2017-06-20_10-00.png	Directed lagged Pearson relationships		
+network_2017-06-25_10-00.png	Directed lagged Pearson relationships		

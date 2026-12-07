@@ -56,6 +56,19 @@ Open `http://localhost:5173`. If only Vite is running, the junction list stays e
 - Simulation: `2017-06-15T10:00`, then `2017-06-25T10:00`.
 - A timestamp after 2017-06-30 23:00, including a 2026 date, is rejected. The dataset does not contain it.
 
+## Validation
+
+These commands do not retrain a model and do not replace an existing result folder. Details and the numbers already on disk are in [docs/TECHNICAL_DOCUMENTATION.md](docs/TECHNICAL_DOCUMENTATION.md).
+
+```powershell
+$env:KERAS_BACKEND="torch"
+.\.venv\Scripts\python.exe -m unittest ml.simulation.tests.test_stage1 ml.simulation.tests.test_stage2 ml.simulation.tests.test_stage3 ml.simulation.tests.test_stage4 ml.simulation.tests.test_stage7 ml.simulation.tests.test_stage8 ml.simulation.tests.test_cli_export ml.simulation.tests.test_batch ml.simulation.tests.test_experiment_statistics backend.test_simulation_api backend.test_simulation_stage7
+.\.venv\Scripts\python.exe -m ml.simulation.cli simulate --datetime "2017-06-15T10:00"
+.\.venv\Scripts\python.exe -m backend.verify_spatial_inference
+```
+
+The completed three-hour batch is `results/simulation_experiments/batch_20261207_211941/`. Running `batch` again creates another folder. Do not pass an existing directory to `--output-dir`. Training and comparison scripts rewrite models or `results/` and are not part of this check.
+
 ## Further reading
 
 - [docs/TECHNICAL_DOCUMENTATION.md](docs/TECHNICAL_DOCUMENTATION.md)

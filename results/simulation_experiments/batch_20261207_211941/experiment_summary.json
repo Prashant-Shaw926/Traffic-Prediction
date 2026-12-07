@@ -1,0 +1,32 @@
+{
+  "experiment_id": "batch_20261207_211941",
+  "requested_timestamps": [
+    "2017-06-15T10:00",
+    "2017-06-20T10:00",
+    "2017-06-25T10:00"
+  ],
+  "successful_runs": 3,
+  "failed_runs": 0,
+  "successful_timestamps": [
+    "2017-06-15T10:00",
+    "2017-06-20T10:00",
+    "2017-06-25T10:00"
+  ],
+  "failed_timestamps": [],
+  "model": "Spatial_GRU",
+  "features": 53,
+  "lookback": 168,
+  "supported_lags": [
+    1,
+    2,
+    3,
+    24,
+    168
+  ],
+  "dataset_range": {
+    "start": "2015-11-01 00:00:00",
+    "end": "2017-06-30 23:00:00"
+  },
+  "relationship_method": "lagged_pearson",
+  "status": "completed"
+}
