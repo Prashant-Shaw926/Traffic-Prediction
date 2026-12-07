@@ -33,6 +33,16 @@ python -m flask --app backend.app run --host 127.0.0.1 --port 5000
 
 If `data/raw/traffic.csv` is missing, that command exits with download instructions.
 
+## Historical simulation
+
+The CLI calls the existing `run_simulation()` function. It does not retrain a model. Details are in [SIMULATION_WORKFLOW.md](SIMULATION_WORKFLOW.md).
+
+```powershell
+$env:KERAS_BACKEND="torch"
+.\.venv\Scripts\python.exe -m ml.simulation.cli simulate --datetime "2017-06-15T10:00"
+.\.venv\Scripts\python.exe -m ml.simulation.cli simulate --datetime "2017-06-15T10:00" --output-dir "results/simulation_runs/2017-06-15_10-00"
+```
+
 ## Layout
 
 | Path | Status |
@@ -53,5 +63,6 @@ If `data/raw/traffic.csv` is missing, that command exits with download instructi
 | `ml/evaluation/metrics.py` | implemented |
 | `ml/evaluation/compare_models.py` | LSTM / GRU / CNN-LSTM comparison (no retraining) |
 | `ml/inference/predictor.py` | implemented |
+| `ml/simulation/cli.py` | historical simulation CLI; see `ml/SIMULATION_WORKFLOW.md` |
 | `backend/` | Flask API; `POST /api/predict` uses Spatial GRU |
 | ARIMA | not trained yet |
